@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 250" width="920" height="250" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-label="context-compressor pipeline: segment, score, dedup, compress, validate, format">
+  <rect x="0" y="0" width="920" height="250" rx="14" fill="#0d1117"/>
+  <text x="36" y="42" font-size="15" fill="#6e7681">raw context</text>
+  <text x="884" y="42" font-size="15" fill="#3fb950" text-anchor="end">smaller + validated</text>
+
+  <!-- flow line -->
+  <line x1="36" y1="118" x2="884" y2="118" stroke="#1c242e" stroke-width="2"/>
+
+  <!-- stage template -->
+  <g>
+    <rect x="36"  y="86" width="118" height="64" rx="10" fill="#11161d" stroke="#2d3640"/>
+    <text x="95"  y="116" font-size="15" font-weight="700" fill="#e6edf3" text-anchor="middle">segment</text>
+    <text x="95"  y="136" font-size="11" fill="#6e7681" text-anchor="middle">by mode</text>
+  </g>
+  <g>
+    <rect x="180" y="86" width="118" height="64" rx="10" fill="#11161d" stroke="#2d3640"/>
+    <text x="239" y="116" font-size="15" font-weight="700" fill="#e6edf3" text-anchor="middle">score</text>
+    <text x="239" y="136" font-size="11" fill="#6e7681" text-anchor="middle">importance + tags</text>
+  </g>
+  <g>
+    <rect x="324" y="86" width="118" height="64" rx="10" fill="#11161d" stroke="#2d3640"/>
+    <text x="383" y="116" font-size="15" font-weight="700" fill="#e6edf3" text-anchor="middle">dedup</text>
+    <text x="383" y="136" font-size="11" fill="#3fb950" text-anchor="middle">exact + near</text>
+  </g>
+  <g>
+    <rect x="468" y="86" width="118" height="64" rx="10" fill="#11161d" stroke="#2d3640"/>
+    <text x="527" y="116" font-size="15" font-weight="700" fill="#e6edf3" text-anchor="middle">compress</text>
+    <text x="527" y="136" font-size="11" fill="#6e7681" text-anchor="middle">drop low-value</text>
+  </g>
+  <g>
+    <rect x="612" y="86" width="118" height="64" rx="10" fill="#0f1620" stroke="#1f6f3f" stroke-width="2"/>
+    <text x="671" y="116" font-size="15" font-weight="800" fill="#3fb950" text-anchor="middle">validate</text>
+    <text x="671" y="136" font-size="11" fill="#8b949e" text-anchor="middle">trust gate</text>
+  </g>
+  <g>
+    <rect x="756" y="86" width="118" height="64" rx="10" fill="#11161d" stroke="#2d3640"/>
+    <text x="815" y="116" font-size="15" font-weight="700" fill="#e6edf3" text-anchor="middle">format</text>
+    <text x="815" y="136" font-size="11" fill="#6e7681" text-anchor="middle">md / json / prompt</text>
+  </g>
+
+  <!-- arrows -->
+  <g fill="#3d4651">
+    <polygon points="158,118 168,113 168,123"/>
+    <polygon points="302,118 312,113 312,123"/>
+    <polygon points="446,118 456,113 456,123"/>
+    <polygon points="590,118 600,113 600,123"/>
+    <polygon points="734,118 744,113 744,123"/>
+  </g>
+
+  <text x="460" y="206" font-size="13" fill="#6e7681" text-anchor="middle">every kept token is verbatim from the input &#183; same input + flags &#8594; byte-identical output &#183; every decision is logged</text>
+</svg>

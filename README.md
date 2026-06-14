@@ -16,9 +16,34 @@ decision, and preference survived.
 [![deps](https://img.shields.io/badge/runtime%20deps-0-success.svg)](#why-stdlib-only)
 [![validated](https://img.shields.io/badge/output-verbatim%20%2B%20validated-brightgreen.svg)](#trust-how-do-i-know-it-didnt-lose-anything)
 
+<br/>
+
+<img src="assets/hero.svg" alt="context-compressor report: 2,011 tokens compressed to 248 — 88% smaller, 8.05x effective context, validation PASS" width="760"/>
+
+<sub>Real output on the demo corpus. <a href="#trust-how-do-i-know-it-didnt-lose-anything">A reduction only counts if validation passes.</a></sub>
+
 </div>
 
 ---
+
+> **TL;DR** — Point it at a chat log, spec, or source file. It removes the repeats
+> and the filler, **keeps every constraint, decision and preference**, and prints a
+> verdict proving nothing important was dropped. No model, no API, no fabrication.
+
+### See it for yourself in 10 seconds
+
+```bash
+git clone https://github.com/ingridtoulotte/context-compressor
+cd context-compressor
+python benchmarks/gen_corpus.py
+python -m ctxcomp benchmarks/corpus/conversation.jsonl
+```
+
+Prefer a smaller, human-readable example? `python -m ctxcomp examples/conversation.jsonl`
+(a realistic agent session — 66% smaller, validated).
+
+<details>
+<summary><b>The literal terminal output</b> (what the image above is rendered from)</summary>
 
 ```text
   context-compressor  ·  mode: conversation
@@ -45,17 +70,7 @@ decision, and preference survived.
   ──────────────────────────────────────────────────────────
 ```
 
-That report comes straight from the demo corpus — reproduce it in 10 seconds:
-
-```bash
-git clone https://github.com/ingridtoulotte/context-compressor
-cd context-compressor
-python benchmarks/gen_corpus.py
-python -m ctxcomp benchmarks/corpus/conversation.jsonl
-```
-
-Prefer a smaller, human-readable example? `python -m ctxcomp examples/conversation.jsonl`
-(a realistic agent session — 66% smaller, validated).
+</details>
 
 ---
 
@@ -99,17 +114,9 @@ things a summarizer can't give you:
 
 ## How it works
 
-```
-            ┌───────────┐   ┌──────────────┐   ┌───────────┐   ┌──────────────┐
-  input ──▶ │ segment   │─▶ │ score        │─▶ │ redundancy│─▶ │ compress     │
-            │ (mode)    │   │ (importance) │   │ exact+near│   │ (policy/trim)│
-            └───────────┘   └──────────────┘   └───────────┘   └──────┬───────┘
-                                                                       │
-                              ┌──────────────┐   ┌───────────┐   ┌─────▼───────┐
-                    output ◀──│ format       │◀──│ validate  │◀──│ annotated   │
-                    md/json   │ (structure)  │   │ (trust)   │   │ segments    │
-                              └──────────────┘   └───────────┘   └─────────────┘
-```
+<div align="center">
+<img src="assets/pipeline.svg" alt="Pipeline: segment → score → dedup → compress → validate → format" width="820"/>
+</div>
 
 1. **Segment** — split into meaningful units (turns, sections, paragraphs, code defs, tool outputs).
 2. **Score** — rank each unit by importance and tag constraints / decisions / preferences / open questions.
@@ -123,7 +130,10 @@ Full design notes: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 ## Installation
 
 ```bash
-# from source (recommended for now)
+# one-liner, no clone (installs the `ctxcomp` command)
+pipx install "git+https://github.com/ingridtoulotte/context-compressor"
+
+# or from source
 git clone https://github.com/ingridtoulotte/context-compressor
 cd context-compressor
 pip install -e .
@@ -132,7 +142,8 @@ pip install -e .
 pip install -e ".[exact]"
 ```
 
-Requires Python 3.8+. The core has **zero runtime dependencies**.
+Requires Python 3.8+. The core has **zero runtime dependencies** — nothing to audit,
+nothing to break, nothing phoning home.
 
 ## Usage
 
@@ -299,3 +310,15 @@ benchmark validation at ✅. See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 ## License
 
 MIT © 2026 Ingrid Toulotte. See [LICENSE](LICENSE).
+
+---
+
+<div align="center">
+
+**Every token you send twice is money and context you'll never get back.**
+
+context-compressor gets it back — and proves it didn't lose anything.
+
+⭐ **[Star the repo](https://github.com/ingridtoulotte/context-compressor)** if shrinking your context window safely sounds useful — it's the fastest way to follow the v0.2 LLM-rewrite stage.
+
+</div>

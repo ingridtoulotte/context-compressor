@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 600" width="920" height="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" role="img" aria-label="context-compressor report: 2011 tokens compressed to 248, 88 percent smaller, validation passed">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#0a0e14"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2ea043"/>
+      <stop offset="1" stop-color="#3fb950"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="904" height="584" rx="16" fill="url(#bg)" stroke="#222b35" stroke-width="1.5"/>
+  <!-- window chrome -->
+  <circle cx="44" cy="46" r="6.5" fill="#ff5f56"/>
+  <circle cx="68" cy="46" r="6.5" fill="#ffbd2e"/>
+  <circle cx="92" cy="46" r="6.5" fill="#27c93f"/>
+  <text x="124" y="51" font-size="17" font-weight="700" fill="#e6edf3">context-compressor</text>
+  <text x="316" y="51" font-size="16" fill="#6e7681">&#183; conversation mode</text>
+  <line x1="24" y1="74" x2="896" y2="74" stroke="#1c242e" stroke-width="1"/>
+
+  <!-- before / after -->
+  <text x="48" y="128" font-size="17" fill="#6e7681">before</text>
+  <text x="210" y="128" font-size="17" font-weight="700" fill="#e6edf3">2,011 tokens</text>
+  <text x="48" y="162" font-size="17" fill="#6e7681">after</text>
+  <text x="210" y="162" font-size="17" font-weight="700" fill="#3fb950">248 tokens</text>
+
+  <!-- headline reduction bar -->
+  <rect x="48" y="208" width="540" height="26" rx="13" fill="#161b22" stroke="#222b35"/>
+  <rect x="48" y="208" width="475" height="26" rx="13" fill="url(#bar)"/>
+  <text x="612" y="232" font-size="38" font-weight="800" fill="#3fb950">88%</text>
+  <text x="724" y="232" font-size="20" fill="#8b949e">smaller</text>
+
+  <!-- effective context -->
+  <text x="48" y="292" font-size="17" fill="#6e7681">effective context</text>
+  <text x="270" y="292" font-size="26" font-weight="800" fill="#58a6ff">8.05&#215;</text>
+  <text x="360" y="292" font-size="15" fill="#6e7681">one window now holds 8&#215; the raw context</text>
+
+  <line x1="48" y1="320" x2="872" y2="320" stroke="#1c242e" stroke-width="1"/>
+
+  <!-- removed breakdown -->
+  <text x="48" y="356" font-size="16" font-weight="700" fill="#e6edf3">removed</text>
+  <text x="72" y="386" font-size="15" fill="#8b949e">exact duplicates</text>
+  <text x="330" y="386" font-size="15" font-weight="700" fill="#e6edf3" text-anchor="end">30</text>
+  <text x="360" y="386" font-size="14" fill="#3fb950">lossless</text>
+  <text x="72" y="412" font-size="15" fill="#8b949e">near duplicates</text>
+  <text x="330" y="412" font-size="15" font-weight="700" fill="#e6edf3" text-anchor="end">0</text>
+  <text x="360" y="412" font-size="14" fill="#d29922">labeled</text>
+  <text x="72" y="438" font-size="15" fill="#8b949e">low-value segments</text>
+  <text x="330" y="438" font-size="15" font-weight="700" fill="#e6edf3" text-anchor="end">0</text>
+  <text x="360" y="438" font-size="14" fill="#d29922">by importance</text>
+  <text x="48" y="474" font-size="15" fill="#8b949e">kept <tspan fill="#e6edf3" font-weight="700">12</tspan> of 42 segments</text>
+
+  <!-- validation panel -->
+  <rect x="520" y="344" width="352" height="138" rx="12" fill="#0f1620" stroke="#1f6f3f" stroke-width="1.5"/>
+  <text x="544" y="378" font-size="17" font-weight="800" fill="#3fb950">&#10003; validation PASS</text>
+  <text x="544" y="408" font-size="14" fill="#8b949e">kept text is verbatim</text>
+  <text x="848" y="408" font-size="14" font-weight="700" fill="#3fb950" text-anchor="end">yes</text>
+  <text x="544" y="432" font-size="14" fill="#8b949e">references resolve</text>
+  <text x="848" y="432" font-size="14" font-weight="700" fill="#3fb950" text-anchor="end">yes</text>
+  <text x="544" y="456" font-size="14" fill="#8b949e">critical preserved</text>
+  <text x="848" y="456" font-size="14" font-weight="700" fill="#3fb950" text-anchor="end">12 / 12</text>
+
+  <line x1="24" y1="510" x2="896" y2="510" stroke="#1c242e" stroke-width="1"/>
+  <text x="48" y="544" font-size="14" fill="#6e7681">extractive &#183; deterministic &#183; zero runtime deps &#183; nothing leaves your machine</text>
+  <text x="48" y="568" font-size="13" fill="#484f58">$ ctxcomp conversation.jsonl</text>
+</svg>
