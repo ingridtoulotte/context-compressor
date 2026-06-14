@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+*.compressed.md
+*.compressed.json
+examples/*.compressed.*
+-
+.DS_Store
